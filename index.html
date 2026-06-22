@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Akij Light Engineering Ltd — Workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+  .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+  }
+
+  /* LEFT PANEL */
+  .left {
+    position: relative;
+    background: linear-gradient(135deg, #4a3aff 0%, #6c5ce7 50%, #5b7fff 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    overflow: hidden;
+  }
+  .left::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+    opacity: 0.5;
+  }
+  .left::after {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(255,255,255,0.15), transparent 70%);
+    top: -150px; left: -150px;
+    border-radius: 50%;
+  }
+
+  .brand-content { position: relative; z-index: 2; text-align: center; }
+
+  .logo-box {
+    width: 90px; height: 90px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 22px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 28px;
+    border: 1px solid rgba(255,255,255,0.25);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  }
+  .logo-box i { font-size: 38px; color: #fff; }
+
+  .company-name {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .division {
+    font-size: 12px;
+    letter-spacing: 4px;
+    opacity: 0.75;
+    font-weight: 500;
+  }
+
+  .divider {
+    width: 60px; height: 2px;
+    background: rgba(255,255,255,0.3);
+    margin: 28px auto;
+  }
+
+  .clock {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 72px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    line-height: 1;
+  }
+  .clock .seconds { font-size: 38px; opacity: 0.55; margin-left: 10px; }
+  .colon { animation: blink 1s infinite; }
+  @keyframes blink { 50% { opacity: 0.3; } }
+
+  .day {
+    margin-top: 14px;
+    font-size: 13px;
+    letter-spacing: 4px;
+    opacity: 0.8;
+  }
+  .date {
+    font-size: 22px;
+    font-weight: 600;
+    margin-top: 6px;
+  }
+
+  .footer-text {
+    position: absolute;
+    bottom: 30px;
+    font-size: 12px;
+    opacity: 0.6;
+    z-index: 2;
+  }
+
+  /* RIGHT PANEL */
+  .right {
+    background: #f7f8fc;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px;
+    overflow: hidden;
+  }
+  .right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(74,58,255,0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .right-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 520px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .select-title {
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: #9aa0b4;
+    font-weight: 600;
+    margin-bottom: 30px;
+  }
+
+  .card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #fff;
+    padding: 22px 24px;
+    border-radius: 14px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 4px 18px rgba(74,58,255,0.07);
+    border-left: 4px solid transparent;
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+    cursor: pointer;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(74,58,255,0.18);
+  }
+  .card.entry { border-left-color: #22c98e; }
+  .card.oee   { border-left-color: #6c5ce7; }
+
+  .card-icon {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .card.entry .card-icon { background: #e3faf0; color: #22c98e; }
+  .card.oee .card-icon   { background: #ece9ff; color: #6c5ce7; }
+
+  .card-body { flex: 1; }
+  .card-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1d2e;
+    margin-bottom: 6px;
+  }
+  .card-desc {
+    font-size: 13px;
+    color: #7a8094;
+    line-height: 1.5;
+  }
+
+  .card-arrow {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: #f0f1f7;
+    display: flex; align-items: center; justify-content: center;
+    color: #6c5ce7;
+    transition: all 0.3s ease;
+  }
+  .card.entry .card-arrow { color: #22c98e; }
+  .card:hover .card-arrow {
+    background: #6c5ce7;
+    color: #fff;
+    transform: translateX(4px);
+  }
+  .card.entry:hover .card-arrow { background: #22c98e; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .container { grid-template-columns: 1fr; }
+    .left { padding: 50px 20px; min-height: 60vh; }
+    .right { padding: 40px 20px; }
+    .clock { font-size: 56px; }
+    .clock .seconds { font-size: 28px; }
+    .company-name { font-size: 22px; }
+    .footer-text { position: static; margin-top: 40px; }
+  }
+  @media (max-width: 480px) {
+    .clock { font-size: 44px; }
+    .clock .seconds { font-size: 22px; }
+    .card { padding: 18px; gap: 14px; }
+    .card-icon { width: 48px; height: 48px; font-size: 18px; }
+    .card-title { font-size: 16px; }
+    .card-desc { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- LEFT PANEL -->
+  <div class="left">
+    <div class="brand-content">
+      <div class="logo-box"><i class="fa-solid fa-industry"></i></div>
+      <div class="company-name">AKIJ LIGHT ENGINEERING LTD</div>
+      <div class="division">INJECTION MOLDING DIVISION</div>
+      <div class="divider"></div>
+      <div class="clock">
+        <span id="hh">00</span>
+        <span class="colon">:</span>
+        <span id="mm">00</span>
+        <span class="seconds" id="ss">00</span>
+      </div>
+      <div class="day" id="day">MONDAY</div>
+      <div class="date" id="date">01 January 2026</div>
+    </div>
+    <div class="footer-text">© <span id="year"></span> Akij Light Engineering Ltd</div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right">
+    <div class="right-inner">
+      <div class="select-title">SELECT YOUR WORKSPACE</div>
+
+      <a class="card entry" href="https://mahiya98.github.io/ALEL-ENTRY-DASHBOARD/" target="_blank" rel="noopener">
+        <div class="card-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+        <div class="card-body">
+          <div class="card-title">Production &amp; NPT Entry</div>
+          <div class="card-desc">Submit production records, downtime logs and NPT data to the central database.</div>
+        </div>
+        <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </a>
+
+      <a class="card oee" href="https://mahiya98.github.io/ALEL-OEE-DASHBOARD-DATA-ENTRY/" target="_blank" rel="noopener">
+        <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
+        <div class="card-body">
+          <div class="card-title">OEE Analytics Engine</div>
+          <div class="card-desc">Live OEE metrics, trend analysis, downtime breakdowns and performance dashboard.</div>
+        </div>
+        <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </a>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const days = ["SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"];
+
+  function pad(n){ return n.toString().padStart(2,'0'); }
+
+  function updateClock(){
+    const now = new Date();
+    document.getElementById('hh').textContent = pad(now.getHours());
+    document.getElementById('mm').textContent = pad(now.getMinutes());
+    document.getElementById('ss').textContent = pad(now.getSeconds());
+    document.getElementById('day').textContent = days[now.getDay()];
+    document.getElementById('date').textContent = pad(now.getDate()) + ' ' + months[now.getMonth()] + ' ' + now.getFullYear();
+    document.getElementById('year').textContent = now.getFullYear();
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>
